@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel de pagos VFC 2026</title>
+<style>
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f5f4;
+    --bg-tertiary: #ebeae6;
+    --text-primary: #1a1a1a;
+    --text-secondary: #57534e;
+    --text-tertiary: #a8a29e;
+    --text-warning: #b45309;
+    --text-danger: #b91c1c;
+    --border: #e7e5e4;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg-primary: #1c1b1a;
+      --bg-secondary: #28272518;
+      --bg-tertiary: #2c2b29;
+      --text-primary: #f4f4f3;
+      --text-secondary: #a8a29e;
+      --text-tertiary: #78716c;
+      --text-warning: #fbbf24;
+      --text-danger: #f87171;
+      --border: #3c3a36;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 1.5rem;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  h1 {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0 0 0.4rem 0;
+  }
+  .subtitle {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-bottom: 1.5rem;
+  }
+  input, select, button {
+    border: 0.5px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 10px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: inherit;
+    cursor: pointer;
+  }
+  input { cursor: text; }
+  button:hover { background: var(--bg-tertiary); }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+</style>
+</head>
+<body>
+
+<h1>Panel de pagos · VFC 2026</h1>
+<div class="subtitle" id="subtitle">Cargando datos…</div>
+
+<div style="padding:0;">
+<div style="display:flex;gap:12px;margin-bottom:1.25rem;flex-wrap:wrap;">
+<div style="flex:1;min-width:110px;background:var(--bg-secondary);border-radius:var(--radius-md);padding:0.85rem;"><div style="font-size:12px;color:var(--text-secondary);margin-bottom:4px;">Viajes</div><div style="font-size:22px;font-weight:500;" id="s-t">—</div></div>
+<div style="flex:1;min-width:110px;background:var(--bg-secondary);border-radius:var(--radius-md);padding:0.85rem;"><div style="font-size:12px;color:var(--text-secondary);margin-bottom:4px;">Pendiente</div><div style="font-size:22px;font-weight:500;" id="s-p">—</div></div>
+<div style="flex:1;min-width:110px;background:var(--bg-secondary);border-radius:var(--radius-md);padding:0.85rem;"><div style="font-size:12px;color:var(--text-secondary);margin-bottom:4px;">Apretar (15-21d)</div><div style="font-size:22px;font-weight:500;color:var(--text-warning);" id="s-pr">—</div></div>
+<div style="flex:1;min-width:110px;background:var(--bg-secondary);border-radius:var(--radius-md);padding:0.85rem;"><div style="font-size:12px;color:var(--text-secondary);margin-bottom:4px;">Urgentes (&lt;15d)</div><div style="font-size:22px;font-weight:500;color:var(--text-danger);" id="s-u">—</div></div>
+</div>
+
+<div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;align-items:center;">
+<input type="text" id="q" placeholder="Buscar..." style="font-size:13px;flex:1;min-width:160px;" />
+<select id="fp" style="font-size:13px;"><option value="all">Todos productores</option><option value="Manu">Manu</option><option value="Jorge">Jorge</option><option value="Álvaro">Álvaro (Dina)</option><option value="Quique">Quique</option></select>
+<select id="fm" style="font-size:13px;"><option value="all">Todas marcas</option><option value="Natuaventura">Natuaventura</option><option value="Respira Ocio">Respira Ocio</option></select>
+<select id="ft" style="font-size:13px;"><option value="grupo">Plaza a plaza</option><option value="directo">Venta directa</option><option value="all">Todos tipos</option></select>
+<select id="fs" style="font-size:13px;"><option value="urgency">Urgencia</option><option value="date">Fecha</option><option value="pending">€ pendiente</option></select>
+<select id="fv" style="font-size:13px;"><option value="detail">Detalle</option><option value="compact">Compacto</option></select>
+</div>
+<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;font-size:12px;color:var(--text-secondary);">
+<label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="hp" checked style="margin:0;">Ocultar pasados</label>
+<label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="hd" checked style="margin:0;">Ocultar cerrados</label>
+<label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="he" checked style="margin:0;">Ocultar sin reservas</label>
+</div>
+<div style="display:flex;gap:10px;margin-bottom:1rem;font-size:11.5px;color:var(--text-secondary);flex-wrap:wrap;">
+<span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:14px;height:10px;background:#97C459;border-radius:2px;"></span>Pagado</span>
+<span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:14px;height:10px;background:#FAC775;border-radius:2px;"></span>Reservado pdte</span>
+<span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:14px;height:10px;background:rgba(127,127,127,0.15);border:0.5px solid var(--border);border-radius:2px;"></span>Plaza libre</span>
+<span style="display:inline-flex;align-items:center;gap:4px;margin-left:6px;"><span style="width:9px;height:9px;border-radius:50%;background:#3D7DCC;"></span>Manu <span style="width:9px;height:9px;border-radius:50%;background:#A14CB8;margin-left:4px;"></span>Jorge <span style="width:9px;height:9px;border-radius:50%;background:#16A085;margin-left:4px;"></span>Álvaro <span style="width:9px;height:9px;border-radius:50%;background:#E67E22;margin-left:4px;"></span>Quique</span>
+</div>
+<div id="L" style="display:flex;flex-direction:column;gap:6px;"></div>
+</div>
+
+<!-- METADATA: actualizado el 2026-05-08 -->
+<script id="META" type="application/json">{"fecha_actualizacion":"2026-05-08","total_viajes":87,"total_pendiente":490869}</script>
+
+<script id="D" type="application/json">[{"c":"VFC261963","n":"COLEGIO NUESTRA SEÑORA DE LA PAZ","m":"R","b":0,"d":1,"e":0,"r":1,"pa":1,"t":8911,"pg":8911,"pe":0,"f":"2026-05-05","pr":"Manu"},{"c":"VFC261632","n":"LA ENSEÑANZA","m":"R","b":0,"d":1,"e":0,"r":1,"pa":0,"t":13190,"pg":3871,"pe":9319,"f":"2026-05-07","pr":"Quique"},{"c":"VFC261787","n":"Global Vedruna","m":"N","b":0,"d":1,"e":0,"r":1,"pa":0,"t":16402.5,"pg":4715,"pe":11687.5,"f":"2026-05-12","pr":"Jorge"},{"c":"VFC261778","n":"SAN JAVIER 3ºESO - VALENCIA","m":"N","b":0,"d":1,"e":0,"r":1,"pa":0,"t":11666,"pg":0,"pe":11666,"f":"2026-05-12","pr":"Quique"},{"c":"VFC262003","n":"CRA SELLA - RELLEU - ORXETA - Madrid","m":"R","b":0,"d":0,"e":50,"r":25,"pa":25,"t":8270,"pg":8270,"pe":0,"f":"2026-05-12","pr":"Manu"},{"c":"VFC261719","n":"Santa Catalina","m":"N","b":0,"d":0,"e":54,"r":53,"pa":46,"t":17902,"pg":17397.5,"pe":544.5,"f":"2026-05-13","pr":"Manu"},{"c":"VFC261662","n":"Juan Pérez de Villaamil-Mangiron","m":"N","b":1,"d":0,"e":56,"r":55,"pa":53,"t":9118,"pg":9024,"pe":199,"f":"2026-05-13","pr":"Jorge"},{"c":"VFC261777","n":"SAN JAVIER 4º ESO","m":"N","b":0,"d":1,"e":0,"r":1,"pa":0,"t":16269,"pg":0,"pe":16269,"f":"2026-05-18","pr":"Quique"},{"c":"VFC261663","n":"Ribadavia","m":"N","b":0,"d":0,"e":42,"r":42,"pa":32,"t":11158,"pg":10342.5,"pe":815.5,"f":"2026-05-18","pr":"Manu"},{"c":"VFC261993","n":"Virgen de Atocha","m":"N","b":0,"d":1,"e":0,"r":1,"pa":1,"t":6470,"pg":6470,"pe":0,"f":"2026-05-18","pr":"Manu"},{"c":"VFC261593","n":"Maruja Mallo - 1º,2º y 3º","m":"N","b":0,"d":0,"e":185,"r":1,"pa":0,"t":20406,"pg":7400,"pe":13006,"f":"2026-05-21","pr":"Quique"},{"c":"VFC261700","n":"El Pla","m":"N","b":1,"d":0,"e":50,"r":37,"pa":31,"t":4863,"pg":4581,"pe":282,"f":"2026-05-21","pr":"Jorge"},{"c":"VFC261800","n":"Colegio Yermo Camino de Santiago","m":"N","b":0,"d":0,"e":54,"r":43,"pa":43,"t":3000,"pg":3000,"pe":0,"f":"2026-05-22","pr":"Álvaro"},{"c":"VFC261650","n":"JUAN CARLOS I","m":"R","b":0,"d":0,"e":63,"r":62,"pa":49,"t":28714,"pg":26243,"pe":2667,"f":"2026-05-25","pr":"Manu"},{"c":"VFC261712","n":"EL QUIÑON","m":"R","b":0,"d":0,"e":78,"r":74,"pa":59,"t":31126,"pg":29558,"pe":1925,"f":"2026-05-25","pr":"Manu"},{"c":"VFC261803","n":"Los Ángeles de Torrelodones","m":"N","b":0,"d":1,"e":0,"r":1,"pa":1,"t":44955,"pg":44955,"pe":0,"f":"2026-05-25","pr":"Manu"},{"c":"VFC261665","n":"Sagrado Corazón Pontevedra","m":"N","b":0,"d":1,"e":0,"r":1,"pa":1,"t":2320,"pg":2320,"pe":0,"f":"2026-05-25","pr":"Manu"},{"c":"VFC261696","n":"Clubcampamentos Gandhi","m":"N","b":0,"d":1,"e":0,"r":1,"pa":0,"t":7754,"pg":1443.2,"pe":6310.8,"f":"2026-05-26","pr":"Quique"},{"c":"VFC261695","n":"Sa Joveria","m":"N","b":0,"d":0,"e":44,"r":42,"pa":38,"t":27957,"pg":27624,"pe":375,"f":"2026-05-26","pr":"Jorge"},{"c":"VFC261594","n":"Maruja Mallo - 4º y 5º","m":"N","b":0,"d":0,"e":111,"r":1,"pa":0,"t":20646,"pg":7280,"pe":13366,"f":"2026-05-27","pr":"Jorge"},{"c":"VFC261605","n":"La Asunción Santa Isabel 6º","m":"N","b":0,"d":0,"e":70,"r":59,"pa":41,"t":20230,"pg":17360,"pe":2907,"f":"2026-05-27","pr":"Manu"},{"c":"VFC261744","n":"COLEGIO YERMO 6ºPRIM - VALENCIA","m":"N","b":0,"d":0,"e":51,"r":48,"pa":48,"t":3000,"pg":3000,"pe":0,"f":"2026-05-27","pr":"Álvaro"},{"c":"VFC261743","n":"Yermo 5º Sierra de Madrid","m":"N","b":0,"d":0,"e":50,"r":45,"pa":45,"t":1500,"pg":1500,"pe":0,"f":"2026-05-28","pr":"Álvaro"},{"c":"VFC261609","n":"Aben Hazam 6º - Cantabria","m":"N","b":0,"d":1,"e":0,"r":2,"pa":1,"t":16351,"pg":14800,"pe":6251,"f":"2026-06-01","pr":"Manu"},{"c":"VFC261604","n":"Parque de Lisboa","m":"N","b":0,"d":0,"e":65,"r":65,"pa":51,"t":42347,"pg":36468,"pe":5883,"f":"2026-06-01","pr":"Álvaro"},{"c":"VFC261758","n":"Carlos V 6º","m":"N","b":1,"d":0,"e":65,"r":63,"pa":48,"t":30484,"pg":25870,"pe":4614,"f":"2026-06-01","pr":"Manu"},{"c":"VFC261964","n":"Nª Srª de los Dolores","m":"N","b":0,"d":0,"e":35,"r":30,"pa":18,"t":17850,"pg":13941.5,"pe":3918.5,"f":"2026-06-01","pr":"Álvaro"},{"c":"VFC262032","n":"SANTO DOMINGO","m":"R","b":0,"d":0,"e":45,"r":45,"pa":33,"t":24395,"pg":20761,"pe":3748,"f":"2026-06-01","pr":"Manu"},{"c":"VFC261956","n":"Cardenal Mendoza","m":"N","b":0,"d":0,"e":45,"r":45,"pa":32,"t":9390,"pg":7708,"pe":1682,"f":"2026-06-01","pr":"Quique"},{"c":"VFC261659","n":"Santa Teresa","m":"N","b":0,"d":0,"e":40,"r":35,"pa":32,"t":16305,"pg":15145,"pe":1171,"f":"2026-06-01","pr":"Manu"},{"c":"VFC261966","n":"PaviTours-Princesa de Elche","m":"N","b":0,"d":1,"e":0,"r":1,"pa":1,"t":4725,"pg":4725,"pe":0,"f":"2026-06-01","pr":"Jorge"},{"c":"VFC261697","n":"Clubcampa Catalina de Aragón","m":"N","b":0,"d":1,"e":0,"r":1,"pa":1,"t":5100,"pg":5100,"pe":0,"f":"2026-06-01","pr":"Quique"},{"c":"VFC261654","n":"Inmaculada Concepción 6º","m":"N","b":0,"d":1,"e":0,"r":1,"pa":1,"t":3500,"pg":3500,"pe":0,"f":"2026-06-01","pr":"Jorge"},{"c":"VFC262064","n":"CEU SAN CHINARRO Asturias","m":"N","b":0,"d":1,"e":0,"r":1,"pa":0,"t":5000,"pg":0,"pe":5000,"f":"2026-06-02","pr":"Manu"},{"c":"VFC261655","n":"José Echegaray","m":"N","b":1,"d":0,"e":94,"r":93,"pa":77,"t":37259,"pg":33399,"pe":3980,"f":"2026-06-02","pr":"Manu"},{"c":"VFC261791","n":"Clubcampa Guillelme Brown","m":"N","b":0,"d":1,"e":0,"r":1,"pa":1,"t":2733.6,"pg":2733.6,"pe":0,"f":"2026-06-02","pr":"Quique"},{"c":"VFC261708","n":"Enriqueta Aymer 6º","m":"R","b":0,"d":1,"e":0,"r":1,"pa":1,"t":2925,"pg":2925,"pe":0,"f":"2026-06-02","pr":"Quique"},{"c":"VFC261610","n":"CEU SAN CHINARRO Manjiron","m":"N","b":0,"d":1,"e":0,"r":1,"pa":0,"t":1500,"pg":0,"pe":1500,"f":"2026-06-04","pr":"Quique"},{"c":"VFC261868","n":"COLEGIO DE JESUS 4ºESO","m":"N","b":0,"d":1,"e":0,"r":1,"pa":0,"t":3000,"pg":0,"pe":3000,"f":"2026-06-07","pr":"Álvaro"},{"c":"VFC261623","n":"BERNARDETTE 5º Y 6º PRIMARIA","m":"R","b":0,"d":1,"e":0,"r":1,"pa":0,"t":59565,"pg":0,"pe":59565,"f":"2026-06-08","pr":"Manu"},{"c":"VFC261685","n":"ENGAGE 3º y 4º Villar","m":"N","b":0,"d":1,"e":0,"r":1,"pa":0,"t":11583,"pg":0,"pe":11583,"f":"2026-06-08","pr":"Jorge"},{"c":"VFC261916","n":"CEU SANCHINARRO GALICIA","m":"N","b":0,"d":1,"e":0,"r":1,"pa":0,"t":5000,"pg":0,"pe":5000,"f":"2026-06-08","pr":"Álvaro"},{"c":"VFC261644","n":"Tomas Y Valiente","m":"N","b":0,"d":0,"e":46,"r":45,"pa":33,"t":25083,"pg":21349.5,"pe":3774.5,"f":"2026-06-08","pr":"Jorge"},{"c":"VFC261924","n":"ARCADIA","m":"R","b":0,"d":0,"e":60,"r":45,"pa":30,"t":29013,"pg":25726,"pe":3343,"f":"2026-06-08","pr":"Manu"},{"c":"VFC261961","n":"IES LOS CASTILLOS","m":"R","b":0,"d":0,"e":48,"r":44,"pa":27,"t":27668,"pg":24954,"pe":2734,"f":"2026-06-08","pr":"Manu"},{"c":"VFC261902","n":"María Martín","m":"N","b":0,"d":0,"e":55,"r":55,"pa":45,"t":28170,"pg":25479,"pe":2696,"f":"2026-06-08","pr":"Jorge"},{"c":"VFC261842","n":"BLAS DE OTERO MURCIA","m":"N","b":0,"d":0,"e":50,"r":25,"pa":13,"t":11025,"pg":8875,"pe":2150,"f":"2026-06-08","pr":"Álvaro"},{"c":"VFC261850","n":"VELADA-GAMONAL-NAVALCAN","m":"R","b":1,"d":0,"e":45,"r":42,"pa":32,"t":17330,"pg":16183,"pe":1150,"f":"2026-06-08","pr":"Quique"},{"c":"VFC262021","n":"ALBERCHE-TALAVERA","m":"R","b":0,"d":0,"e":40,"r":36,"pa":32,"t":16368,"pg":16082,"pe":286,"f":"2026-06-08","pr":"Quique"},{"c":"VFC261849","n":"COLEGIO ESPAÑOL DE RABAT","m":"N","b":0,"d":1,"e":0,"r":1,"pa":1,"t":6290,"pg":6290,"pe":0,"f":"2026-06-08","pr":"Manu"},{"c":"VFC261624","n":"BERNARDETTE 3º Y 4º PRIMARIA","m":"R","b":0,"d":1,"e":0,"r":1,"pa":0,"t":31755,"pg":0,"pe":31755,"f":"2026-06-09","pr":"Manu"},{"c":"VFC261631","n":"BERNARDETTE 1º Y 2º PRIMARIA","m":"R","b":0,"d":1,"e":0,"r":1,"pa":0,"t":17920,"pg":0,"pe":17920,"f":"2026-06-09","pr":"Manu"},{"c":"VFC261636","n":"BENITO PEREZ GALDOS","m":"N","b":0,"d":0,"e":51,"r":46,"pa":4,"t":14397.2,"pg":7372,"pe":7051.2,"f":"2026-06-09","pr":"Manu"},{"c":"VFC261666","n":"Infante Felipe de Borbón","m":"N","b":1,"d":0,"e":43,"r":43,"pa":36,"t":15859,"pg":14956,"pe":1008,"f":"2026-06-09","pr":"Jorge"},{"c":"VFC261836","n":"COLEGIO DE JESUS - Valencia","m":"N","b":0,"d":1,"e":0,"r":1,"pa":0,"t":3900,"pg":0,"pe":3900,"f":"2026-06-14","pr":"Quique"},{"c":"VFC261686","n":"Engage 3º y 4º ESO-Galicia","m":"N","b":0,"d":1,"e":0,"r":1,"pa":0,"t":25474,"pg":0,"pe":25474,"f":"2026-06-15","pr":"Jorge"},{"c":"VFC261683","n":"Engage 1º y 2º ESO-Granada","m":"N","b":0,"d":1,"e":0,"r":1,"pa":0,"t":18802,"pg":0,"pe":18802,"f":"2026-06-15","pr":"Manu"},{"c":"VFC261684","n":"ENGAGE ALICANTE 5º Y 6º","m":"N","b":0,"d":1,"e":0,"r":1,"pa":0,"t":13891,"pg":0,"pe":13891,"f":"2026-06-15","pr":"Jorge"},{"c":"VFC261864","n":"Agustín Rodríguez Sahagún","m":"N","b":1,"d":0,"e":68,"r":67,"pa":37,"t":31699,"pg":21502,"pe":10197,"f":"2026-06-15","pr":"Jorge"},{"c":"VFC261646","n":"Profesor Ángel Ysern","m":"N","b":0,"d":0,"e":71,"r":70,"pa":35,"t":44860,"pg":36248,"pe":8612,"f":"2026-06-15","pr":"Jorge"},{"c":"VFC261735","n":"Nª Srª de las Victorias","m":"N","b":1,"d":0,"e":44,"r":44,"pa":18,"t":15898,"pg":9880,"pe":6030,"f":"2026-06-15","pr":"Jorge"},{"c":"VFC261622","n":"LA SENDA - MANGIRÓN","m":"R","b":0,"d":0,"e":140,"r":124,"pa":81,"t":26856,"pg":21132,"pe":5724,"f":"2026-06-15","pr":"Quique"},{"c":"VFC262000","n":"Príncipes de Asturias","m":"N","b":1,"d":0,"e":21,"r":21,"pa":10,"t":14538,"pg":9278,"pe":5260,"f":"2026-06-15","pr":"Jorge"},{"c":"VFC261619","n":"LA SENDA - GRANADA","m":"R","b":0,"d":0,"e":140,"r":113,"pa":88,"t":46797,"pg":41924,"pe":4897,"f":"2026-06-15","pr":"Manu"},{"c":"VFC261841","n":"BLAS DE OTERO - Granada","m":"N","b":0,"d":0,"e":51,"r":44,"pa":22,"t":22973.38,"pg":20110.02,"pe":3153.76,"f":"2026-06-15","pr":"Manu"},{"c":"VFC261771","n":"Colegio Madre de Dios","m":"R","b":0,"d":1,"e":0,"r":1,"pa":0,"t":2500,"pg":0,"pe":2500,"f":"2026-06-15","pr":"Álvaro"},{"c":"VFC261937","n":"CEIP JUAN PÉREZ VILLAAMIL","m":"N","b":1,"d":0,"e":83,"r":83,"pa":76,"t":50725,"pg":49680,"pe":1052,"f":"2026-06-15","pr":"Álvaro"},{"c":"VFC261721","n":"CEIP Federico García Lorca","m":"N","b":0,"d":0,"e":50,"r":36,"pa":31,"t":12982,"pg":12789,"pe":203,"f":"2026-06-15","pr":"Manu"},{"c":"VFC261745","n":"Yermo 4º Asturias","m":"N","b":0,"d":0,"e":49,"r":46,"pa":46,"t":3000,"pg":3000,"pe":0,"f":"2026-06-15","pr":"Álvaro"},{"c":"VFC261939","n":"Colegio Yermo Toledo","m":"N","b":0,"d":0,"e":37,"r":32,"pa":32,"t":1000,"pg":1000,"pe":0,"f":"2026-06-17","pr":"Álvaro"},{"c":"VFC262013","n":"ADOLFO SUAREZ 4º ESO","m":"N","b":0,"d":0,"e":50,"r":37,"pa":3,"t":24620,"pg":7258,"pe":17380,"f":"2026-06-22","pr":"Álvaro"},{"c":"VFC261826","n":"Padre Poveda","m":"N","b":1,"d":0,"e":48,"r":47,"pa":0,"t":22978,"pg":5910,"pe":17068,"f":"2026-06-22","pr":"Jorge"},{"c":"VFC261875","n":"ADOLFO SUAREZ 6º PRIM","m":"N","b":0,"d":0,"e":67,"r":66,"pa":5,"t":24440,"pg":8130,"pe":16310,"f":"2026-06-22","pr":"Álvaro"},{"c":"VFC261952","n":"FERNANDO DE LOS RÍOS","m":"R","b":0,"d":0,"e":57,"r":57,"pa":4,"t":30132,"pg":18480,"pe":11652,"f":"2026-06-22","pr":"Manu"},{"c":"VFC261912","n":"Manuela Malasaña","m":"N","b":0,"d":0,"e":58,"r":58,"pa":38,"t":32630,"pg":26255,"pe":6460,"f":"2026-06-22","pr":"Álvaro"},{"c":"VFC261999","n":"Manuel Núñez de Arenas","m":"N","b":1,"d":0,"e":34,"r":34,"pa":10,"t":12910,"pg":7642,"pe":5268,"f":"2026-06-22","pr":"Jorge"},{"c":"VFC261807","n":"EL ENCINAR ASTURIAS 4ºESO","m":"R","b":0,"d":1,"e":0,"r":1,"pa":0,"t":4050,"pg":0,"pe":4050,"f":"2026-06-22","pr":"Quique"},{"c":"VFC262054","n":"Membrilla","m":"N","b":0,"d":0,"e":42,"r":42,"pa":30,"t":21862.5,"pg":18413.5,"pe":3517.5,"f":"2026-06-22","pr":"Manu"},{"c":"VFC261998","n":"ISABEL LA CATÓLICA","m":"R","b":0,"d":0,"e":40,"r":39,"pa":22,"t":19730,"pg":16601.55,"pe":3128.45,"f":"2026-06-22","pr":"Manu"},{"c":"VFC261746","n":"MADRE TERESA DE CALCUTA","m":"R","b":1,"d":0,"e":80,"r":71,"pa":57,"t":43588,"pg":41136,"pe":2452,"f":"2026-06-22","pr":"Álvaro"},{"c":"VFC261783","n":"LOS ANGELES POZUELO - C.DORADA","m":"R","b":0,"d":0,"e":50,"r":30,"pa":22,"t":19080,"pg":16956,"pe":2124,"f":"2026-06-22","pr":"Quique"},{"c":"VFC261991","n":"CEIP CORTES DE CÁDIZ","m":"N","b":0,"d":0,"e":90,"r":82,"pa":66,"t":40986,"pg":39019,"pe":2014,"f":"2026-06-22","pr":"Álvaro"},{"c":"VFC261921","n":"Gerardo Diego","m":"N","b":1,"d":0,"e":44,"r":44,"pa":38,"t":22604,"pg":20953,"pe":1655,"f":"2026-06-22","pr":"Quique"},{"c":"VFC261979","n":"ROSALÍA DE CASTRO","m":"R","b":0,"d":0,"e":33,"r":33,"pa":28,"t":18924,"pg":18052,"pe":872,"f":"2026-06-22","pr":"Manu"},{"c":"VFC261782","n":"LOS ANGELES POZUELO - CANTABRIA","m":"R","b":0,"d":0,"e":42,"r":40,"pa":33,"t":19130,"pg":18760,"pe":370,"f":"2026-06-22","pr":"Quique"},{"c":"VFC261750","n":"EL ENCINAR Valencia","m":"R","b":0,"d":1,"e":0,"r":1,"pa":1,"t":5850,"pg":5850,"pe":0,"f":"2026-06-22","pr":"Quique"},{"c":"VFC262022","n":"Diabetes Madrid Sur","m":"N","b":0,"d":0,"e":30,"r":25,"pa":1,"t":8140,"pg":3390,"pe":4750,"f":"2026-06-25","pr":"Jorge"}]</script>
+
+<script>
+(function(){
+const META=JSON.parse(document.getElementById('META').textContent);
+document.getElementById('subtitle').textContent=`Datos actualizados el ${new Date(META.fecha_actualizacion).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})} · ${META.total_viajes} viajes confirmados`;
+const T=new Date(META.fecha_actualizacion);
+const fE=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0}),fD=new Intl.DateTimeFormat('es-ES',{day:'2-digit',month:'short'});
+const PC={Manu:'#3D7DCC',Jorge:'#A14CB8','Álvaro':'#16A085',Quique:'#E67E22'};
+const MM={N:'Natuaventura',R:'Respira Ocio'};
+function du(d){if(!d)return null;return Math.round((new Date(d)-T)/86400000);}
+function ul(t){const d=du(t.f);if(t.r>0&&t.pe===0)return{x:'Cerrado',c:'ok'};if(d===null)return{x:'Sin fecha',c:'unk'};if(d<0)return{x:'Pasado',c:'past'};if(d<=14&&t.pe>0)return{x:'Urgente',c:'urg'};if(d<=21)return{x:'Apretar',c:'pr'};if(d<=30)return{x:'Vigilar',c:'wt'};return{x:'A tiempo',c:'fn'};}
+function us(t){const d=du(t.f);if(t.r>0&&t.pe===0)return 99999;if(d===null)return 50000-t.pe;if(d<0)return 99998;return d/Math.max(0.05,t.t>0?t.pe/t.t:0);}
+const BS={urg:'background:#FCEBEB;color:#791F1F;',pr:'background:#FAEEDA;color:#633806;',wt:'background:#E6F1FB;color:#0C447C;',fn:'background:var(--bg-secondary);color:var(--text-secondary);',ok:'background:#EAF3DE;color:#27500A;',past:'background:var(--bg-secondary);color:var(--text-tertiary);',unk:'background:var(--bg-secondary);color:var(--text-tertiary);'};
+function dot(p,sz){sz=sz||8;if(!p)return `<span style="width:${sz}px;height:${sz}px;border-radius:50%;background:#ccc;display:inline-block;flex-shrink:0;"></span>`;return p.split('/').map(x=>x.trim()).map(pr=>`<span style="width:${sz}px;height:${sz}px;border-radius:50%;background:${PC[pr]||'#888'};display:inline-block;flex-shrink:0;" title="${pr}"></span>`).join(' ');}
+function pcts(t){let pp,rp;if(t.d){pp=t.t>0?(t.pg/t.t)*100:0;rp=100;}else{const dn=Math.max(t.e,t.r,1);pp=(t.pa/dn)*100;rp=(t.r/dn)*100;}return {pp,rp};}
+function R(){const trips=window.__T||[];
+const q=document.getElementById('q').value.toLowerCase().trim();
+const fp=document.getElementById('fp').value,fm=document.getElementById('fm').value,ft=document.getElementById('ft').value,fs=document.getElementById('fs').value,fv=document.getElementById('fv').value;
+const hp=document.getElementById('hp').checked,hd=document.getElementById('hd').checked,he=document.getElementById('he').checked;
+let f=trips.filter(t=>{const marca=MM[t.m];if(fp!=='all'&&!(t.pr||'').includes(fp))return false;if(fm!=='all'&&marca!==fm)return false;if(ft==='grupo'&&t.d)return false;if(ft==='directo'&&!t.d)return false;const d=du(t.f);if(hp&&d!==null&&d<0)return false;if(hd&&t.r>0&&t.pe===0)return false;if(he&&t.r===0)return false;if(q&&!t.n.toLowerCase().includes(q))return false;return true;});
+if(fs==='urgency')f.sort((a,b)=>us(a)-us(b));else if(fs==='date')f.sort((a,b)=>{if(!a.f&&!b.f)return 0;if(!a.f)return 1;if(!b.f)return -1;return new Date(a.f)-new Date(b.f);});else if(fs==='pending')f.sort((a,b)=>b.pe-a.pe);
+document.getElementById('s-t').textContent=f.length;
+document.getElementById('s-p').textContent=fE.format(f.reduce((s,t)=>s+t.pe,0));
+document.getElementById('s-pr').textContent=f.filter(t=>ul(t).c==='pr').length;
+document.getElementById('s-u').textContent=f.filter(t=>ul(t).c==='urg').length;
+const L=document.getElementById('L');L.innerHTML='';L.style.gap=fv==='compact'?'4px':'10px';
+if(!f.length){L.innerHTML='<div style="text-align:center;padding:2rem;color:var(--text-tertiary);font-size:13px;">Sin resultados</div>';return;}
+f.forEach(t=>{const u=ul(t),d=du(t.f),ds=t.f?fD.format(new Date(t.f)):null,dy=d===null?null:(d<0?`hace ${Math.abs(d)}d`:d===0?'hoy':`en ${d}d`);
+const {pp,rp}=pcts(t);
+const c=document.createElement('div');
+if(fv==='compact'){
+c.style.cssText='background:var(--bg-primary);border:0.5px solid var(--border);border-radius:var(--radius-md);padding:8px 12px;display:flex;align-items:center;gap:10px;font-size:13px;';
+c.innerHTML=`<div style="flex-shrink:0;">${dot(t.pr,9)}</div>
+<div style="min-width:0;flex:1;display:flex;flex-direction:column;gap:2px;">
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span style="font-weight:500;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:280px;">${t.n}</span><span style="font-size:10px;padding:1px 6px;border-radius:8px;${BS[u.c]}">${u.x}</span>${t.b?'<span style="font-size:10px;padding:1px 6px;border-radius:8px;background:#E6F1FB;color:#0C447C;">B</span>':''}</div>
+<div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-secondary);"><span>${ds||'?'}${dy?' · '+dy:''}</span><span>·</span><span>${MM[t.m].substring(0,4)}</span><span>·</span><span>${t.pr||'-'}</span></div>
+</div>
+<div style="position:relative;width:130px;height:10px;background:var(--bg-secondary);border-radius:3px;overflow:hidden;flex-shrink:0;">
+<div style="position:absolute;left:0;top:0;height:100%;width:${Math.min(rp,100)}%;background:#FAC775;"></div>
+<div style="position:absolute;left:0;top:0;height:100%;width:${Math.min(pp,100)}%;background:#97C459;"></div>
+</div>
+<div style="font-size:11px;color:var(--text-tertiary);min-width:48px;text-align:right;font-variant-numeric:tabular-nums;">${t.d?fE.format(t.pg)+'/'+fE.format(t.t):t.pa+'/'+t.r+'/'+(t.e||'-')}</div>
+<div style="font-size:13px;font-weight:500;min-width:74px;text-align:right;color:${t.pe>0?'var(--text-primary)':'var(--text-tertiary)'};font-variant-numeric:tabular-nums;">${fE.format(t.pe)}</div>`;
+}else{
+const pH=t.d?`<div style="display:flex;align-items:baseline;gap:4px;justify-content:flex-end;line-height:1;"><span style="font-size:18px;font-weight:500;color:#3B6D11;">${fE.format(t.pg)}</span><span style="font-size:14px;color:var(--text-tertiary);">/</span><span style="font-size:16px;color:var(--text-secondary);">${fE.format(t.t)}</span></div><div style="font-size:11px;color:var(--text-tertiary);text-align:right;margin-top:2px;">cobrado / total</div>`:`<div style="display:flex;align-items:baseline;gap:4px;justify-content:flex-end;line-height:1;"><span style="font-size:22px;font-weight:500;color:#3B6D11;">${t.pa}</span><span style="font-size:16px;color:var(--text-tertiary);">/</span><span style="font-size:18px;color:#854F0B;">${t.r}</span><span style="font-size:16px;color:var(--text-tertiary);">/</span><span style="font-size:18px;color:var(--text-secondary);">${t.e||'—'}</span></div><div style="font-size:11px;color:var(--text-tertiary);text-align:right;margin-top:2px;">pagados / reservados / plazas</div>`;
+const tipoB=t.d?'background:#EEEDFE;color:#3C3489;':'background:var(--bg-secondary);color:var(--text-secondary);';
+c.style.cssText='background:var(--bg-primary);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:14px 16px;';
+c.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;"><div style="min-width:0;flex:1;"><div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;flex-wrap:wrap;">${dot(t.pr)}<span style="font-weight:500;font-size:14px;">${t.n}</span><span style="font-size:11px;padding:2px 8px;border-radius:10px;${BS[u.c]}">${u.x}</span><span style="font-size:11px;padding:2px 8px;border-radius:10px;${tipoB}">${t.d?'Directo':'Grupo'}</span>${t.b?'<span style="font-size:11px;padding:2px 8px;border-radius:10px;background:#E6F1FB;color:#0C447C;">Bloqueada</span>':''}</div><div style="font-size:12px;color:var(--text-secondary);">${t.c} · ${MM[t.m]} · <strong style="color:var(--text-primary);">${ds?ds+' · '+dy:'sin fecha'}</strong> · ${t.pr||'sin productor'}</div></div><div style="text-align:right;flex-shrink:0;">${pH}<div style="font-size:12px;font-weight:500;margin-top:6px;color:${t.pe>0?'var(--text-primary)':'var(--text-tertiary)'};">${fE.format(t.pe)} pendiente</div></div></div><div style="position:relative;height:18px;background:var(--bg-secondary);border-radius:4px;overflow:hidden;margin-bottom:10px;"><div style="position:absolute;left:0;top:0;height:100%;width:${Math.min(rp,100)}%;background:#FAC775;"></div><div style="position:absolute;left:0;top:0;height:100%;width:${Math.min(pp,100)}%;background:#97C459;"></div></div>`;
+}
+L.appendChild(c);});
+}
+function init(){try{window.__T=JSON.parse(document.getElementById('D').textContent);}catch(e){window.__T=[];}
+document.getElementById('q').addEventListener('input',R);['fp','fm','ft','fs','fv'].forEach(i=>document.getElementById(i).addEventListener('change',R));['hp','hd','he'].forEach(i=>document.getElementById(i).addEventListener('change',R));R();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+</body>
+</html>
